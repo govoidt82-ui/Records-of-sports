@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RECORDS OF SPORTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--card:#16161a;--line:#2a2a31;--text:#f4f4f6;--muted:#9a9aa6;--red:#e63946;--gold:#f5c542;--silver:#c0c6cf;--bronze:#cd7f32;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.4}
+.display{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;letter-spacing:.03em;font-weight:400}
+.hero{text-align:center;padding:72px 20px 36px;background:radial-gradient(ellipse at top,#2a0d11 0%,var(--bg) 70%)}
+.hero small{color:var(--red);letter-spacing:.3em;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(52px,16vw,120px);line-height:.95;margin:10px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);margin:0 auto;max-width:420px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:720px;margin:28px auto 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 4px}
+.stat b{display:block;font-size:34px}
+.stat i{font-style:normal;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.fio{color:var(--text);font-size:20px;margin:0 0 14px;letter-spacing:.06em}
+main{max-width:720px;margin:0 auto;padding:8px 16px 48px}
+h2{font-size:30px;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.medal{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#111;font-weight:700}
+.gold{background:var(--gold)}.silver{background:var(--silver)}.bronze{background:var(--bronze)}
+.card h3{margin:0;font-size:24px}
+.card p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.card.top{border-color:var(--gold);box-shadow:0 0 24px rgba(245,197,66,.15)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <small>CHAMPION OF THE WORLD · EUROPE · RUSSIA</small>
+  <h1 class="display">RECORDS OF <span>SPORTS</span></h1>
+  <p class="fio display">Томкив Данил Витальевич</p>
+  <p>Boxing, kickboxing, kyokushin karate, taekwondo and swimming.</p>
+  <div class="stats">
+    <div class="stat"><b class="display" data-n="18">0</b><i>Gold</i></div>
+    <div class="stat"><b class="display" data-n="2">0</b><i>Silver</i></div>
+    <div class="stat"><b class="display" data-n="2">0</b><i>Bronze</i></div>
+    <div class="stat"><b class="display" data-n="5">0</b><i>Sports</i></div>
+  </div>
+</header>
+<main id="app"></main>
+<footer>Every title earned in the ring, on the tatami and in the pool.</footer>
+<script>
+var data=[
+["World",[["Boxing","World Champion","gold",1]]],
+["Europe",[["Boxing","European Champion","gold"],["Kyokushin Karate","European Champion","gold"]]],
+["Russia",[["Boxing","3× Russian Champion","gold"],["Kickboxing","Russian Champion","gold"],["Kyokushin Karate","2× Russian Champion","gold"],["Boxing","2nd place, Russian Championship","silver"],["Kyokushin Karate","2nd place, Russian Championship","silver"]]],
+["Saint Petersburg",[["Kyokushin Karate","4× Champion","gold"],["Boxing","3× Champion","gold"],["Taekwondo (World Taekwondo)","Champion","gold"],["Swimming","Champion","gold"],["Kickboxing","3rd place","bronze"],["Taekwondo (World Taekwondo)","3rd place","bronze"]]]
+];
+var n={gold:"1",silver:"2",bronze:"3"},html="";
+data.forEach(function(s){
+  html+='<h2 class="display">'+s[0]+'</h2>';
+  s[1].forEach(function(c){
+    html+='<div class="card'+(c[3]?' top':'')+'"><div class="medal '+c[2]+'">'+n[c[2]]+'</div><div><h3 class="display">'+c[1]+'</h3><p>'+c[0]+'</p></div></div>';
+  });
+});
+document.getElementById("app").innerHTML=html;
+document.querySelectorAll("[data-n]").forEach(function(el){
+  var t=+el.dataset.n,i=0,step=Math.max(1,Math.round(t/20));
+  var id=setInterval(function(){i=Math.min(t,i+step);el.textContent=i;if(i>=t)clearInterval(id)},45);
+});
+</script>
+</body>
+</html>
